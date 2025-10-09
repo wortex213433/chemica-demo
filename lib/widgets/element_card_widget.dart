@@ -7,18 +7,38 @@ class ElementCardWidget extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    // Tombala kartı gibi: sadece sembol ve atom numarası, sade tasarım
     return Card(
-      elevation: 4,
-      child: Padding(
-        padding: const EdgeInsets.all(24),
+      color: Colors.red[100],
+      elevation: 8,
+      shape: RoundedRectangleBorder(
+        borderRadius: BorderRadius.circular(16),
+        side: BorderSide(color: Colors.red[400]!, width: 3),
+      ),
+      child: Container(
+        width: 180,
+        height: 180,
+        alignment: Alignment.center,
         child: Column(
-          mainAxisSize: MainAxisSize.min,
+          mainAxisAlignment: MainAxisAlignment.center,
           children: [
-            Text(element.symbol, style: const TextStyle(fontSize: 48, fontWeight: FontWeight.bold)),
-            const SizedBox(height: 8),
-            Text(element.name, style: const TextStyle(fontSize: 24)),
-            const SizedBox(height: 4),
-            Text('Atomic No: ${element.atomicNumber}', style: const TextStyle(fontSize: 16)),
+            Text(
+              element.symbol,
+              style: const TextStyle(
+                fontSize: 72, 
+                fontWeight: FontWeight.bold, 
+                color: Colors.red
+              ),
+            ),
+            const SizedBox(height: 12),
+            Text(
+              element.atomicNumber.toString(),
+              style: const TextStyle(
+                fontSize: 32,
+                fontWeight: FontWeight.bold,
+                color: Colors.black87
+              ),
+            ),
           ],
         ),
       ),
