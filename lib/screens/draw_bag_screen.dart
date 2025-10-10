@@ -1,9 +1,11 @@
 import 'package:flutter/material.dart';
 import '../data/elements.dart';
 import '../models/element_card.dart';
-import 'dart:math';
+import '../l10n/app_localizations.dart';
 
 class DrawBagScreen extends StatefulWidget {
+  const DrawBagScreen({Key? key}) : super(key: key);
+
   @override
   State<DrawBagScreen> createState() => _DrawBagScreenState();
 }
@@ -27,19 +29,19 @@ class _DrawBagScreenState extends State<DrawBagScreen> {
   void drawBall() {
     if (bag.isNotEmpty) {
       setState(() {
-        drawnBall = bag.removeAt(0); // Torbadan bir top çek
+        drawnBall = bag.removeAt(0);
       });
     }
   }
 
   @override
   Widget build(BuildContext context) {
+    final loc = AppLocalizations.of(context)!;
     return Scaffold(
-      appBar: AppBar(title: Text("Element Tombala Torbası")),
+      appBar: AppBar(title: Text(loc.translate('draw_bag_title'))),
       body: Column(
         mainAxisAlignment: MainAxisAlignment.center,
         children: [
-          // Torba görseli gibi bir alan
           GestureDetector(
             onTap: () {
               if (bag.isNotEmpty) {
@@ -52,15 +54,15 @@ class _DrawBagScreenState extends State<DrawBagScreen> {
                 const SizedBox(height: 12),
                 Text(
                   bag.isNotEmpty
-                      ? "Torbadan bir top çekmek için dokun!"
-                      : "Tüm toplar çekildi!",
+                      ? loc.translate('draw_bag_tap')
+                      : loc.translate('draw_bag_empty'),
                   style: const TextStyle(fontSize: 18),
+                  textAlign: TextAlign.center,
                 ),
               ],
             ),
           ),
           const SizedBox(height: 32),
-          // Çekilen topun gösterimi
           if (drawnBall != null)
             Card(
               color: Colors.yellow[100],
@@ -90,7 +92,7 @@ class _DrawBagScreenState extends State<DrawBagScreen> {
           const SizedBox(height: 32),
           ElevatedButton(
             onPressed: resetBag,
-            child: const Text("Torbaya sıfırla"),
+            child: Text(loc.translate('draw_bag_reset')),
           ),
         ],
       ),
