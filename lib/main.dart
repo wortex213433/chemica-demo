@@ -1,56 +1,44 @@
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
-import 'screens/home_screen.dart';
 import 'themes/app_themes.dart';
 import 'l10n/app_localizations.dart';
 import 'package:flutter_localizations/flutter_localizations.dart';
+import 'providers/settings_provider.dart';
+import 'providers/game_provider.dart';
+import 'screens/home_screen.dart';
 
-void main() {
+void main() async {
+  WidgetsFlutterBinding.ensureInitialized();
   runApp(const ChemicaRoot());
 }
 
-class ChemicaRoot extends StatefulWidget {
+class ChemicaRoot extends StatelessWidget {
   const ChemicaRoot({super.key});
-  @override
-  State<ChemicaRoot> createState() => _ChemicaRootState();
-}
-
-class _ChemicaRootState extends State<ChemicaRoot> {
-  ThemeMode _themeMode = ThemeMode.system;
-  Locale _locale = const Locale('en');
-
-  void setThemeMode(ThemeMode mode) {
-    setState(() => _themeMode = mode);
-  }
-
-  void setLocale(Locale locale) {
-    setState(() => _locale = locale);
-  }
 
   @override
   Widget build(BuildContext context) {
-    return MaterialApp(
-      title: 'Chemica',
-      theme: AppThemes.lightTheme,
-      darkTheme: AppThemes.darkTheme,
-      themeMode: _themeMode,
-      locale: _locale,
-      supportedLocales: const [
-        Locale('en'),
-        Locale('tr'),
+    return MultiProvider(
+      providers: [
+        ChangeNotifierProvider(create: (_) => SettingsProvider()),
+        ChangeNotifierProvider(create: (_) => GameProvider()),
       ],
-      localizationsDelegates: const [
-        AppLocalizations.delegate,
-        GlobalMaterialLocalizations.delegate,
-        GlobalWidgetsLocalizations.delegate,
-        GlobalCupertinoLocalizations.delegate,
-      ],
-      home: HomeScreen(
-        onThemeChanged: setThemeMode,
-        onLocaleChanged: setLocale,
-        themeMode: _themeMode,
-        locale: _locale,
-      ),
+      child: Consumer<SettingsProvider>(builder: (context, settings, _) {
+        return MaterialApp(
+          title: 'Chemica',
+          theme: AppThemes.lightTheme,
+          darkTheme: AppThemes.darkTheme,
+          themeMode: settings.themeMode,
+          locale: settings.locale,
+          supportedLocales: const [Locale('en'), Locale('tr')],
+          localizationsDelegates: const [
+            AppLocalizations.delegate,
+            GlobalMaterialLocalizations.delegate,
+            GlobalWidgetsLocalizations.delegate,
+            GlobalCupertinoLocalizations.delegate,
+          ],
+          home: const HomeScreen(),
+        );
+      }),
     );
   }
 }
