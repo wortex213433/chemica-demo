@@ -1,6 +1,6 @@
 name: chemica
-description: Chemistry Twist tarzı, 2 oyunculu, 50 elementli kart oyunu.
-version: 1.0.0
+description: Chemistry Tombala - Modern, çok özellikli iki oyunculu kart oyunu.
+version: 2.0.0
 author: wortex213433
 environment:
   sdk: ">=3.10.0 <4.0.0"
@@ -11,6 +11,7 @@ dependencies:
   provider: ^6.0.3
   shared_preferences: ^2.2.2
   intl: ^0.18.1
+  audioplayers: ^5.2.1
   flutter_localizations:
     sdk: flutter
 
@@ -18,3 +19,4 @@ flutter:
   uses-material-design: true
   assets:
     - lib/l10n/
+    - assets/sounds/
