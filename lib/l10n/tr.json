@@ -7,5 +7,10 @@
   "player": "Oyuncu",
   "score": "Skor",
   "correct": "Doğru",
-  "pass": "Geç"
+  "pass": "Geç",
+  "draw_bag_button": "Tombala Torbası",
+  "draw_bag_title": "Tombala Torbası",
+  "draw_bag_tap": "Torbadan top çekmek için dokun!",
+  "draw_bag_empty": "Tüm toplar çekildi!",
+  "draw_bag_reset": "Torbayı Sıfırla"
 }
