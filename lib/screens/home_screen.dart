@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'settings_screen.dart';
 import 'game_screen.dart';
+import 'draw_bag_screen.dart';
 import '../l10n/app_localizations.dart';
 
 class HomeScreen extends StatelessWidget {
@@ -40,13 +41,27 @@ class HomeScreen extends StatelessWidget {
         ],
       ),
       body: Center(
-        child: ElevatedButton(
-          child: Text(loc.translate('play')),
-          onPressed: () {
-            Navigator.push(context, MaterialPageRoute(
-              builder: (_) => GameScreen(),
-            ));
-          },
+        child: Column(
+          mainAxisAlignment: MainAxisAlignment.center,
+          children: [
+            ElevatedButton(
+              child: Text(loc.translate('play')),
+              onPressed: () {
+                Navigator.push(context, MaterialPageRoute(
+                  builder: (_) => GameScreen(),
+                ));
+              },
+            ),
+            const SizedBox(height: 20),
+            ElevatedButton(
+              child: Text(loc.translate('draw_bag_button')),
+              onPressed: () {
+                Navigator.push(context, MaterialPageRoute(
+                  builder: (_) => DrawBagScreen(),
+                ));
+              },
+            ),
+          ],
         ),
       ),
     );
