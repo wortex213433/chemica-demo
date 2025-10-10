@@ -7,5 +7,10 @@
   "player": "Player",
   "score": "Score",
   "correct": "Correct",
-  "pass": "Pass"
+  "pass": "Pass",
+  "draw_bag_button": "Tombola Bag",
+  "draw_bag_title": "Tombola Bag",
+  "draw_bag_tap": "Tap the bag to draw a ball!",
+  "draw_bag_empty": "All balls have been drawn!",
+  "draw_bag_reset": "Reset Bag"
 }
